@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gwadar • Clinic Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .tail-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .sidebar-link {
+            transition: all 0.2s;
+        }
+        
+        .sidebar-link:hover {
+            background-color: #0f766e;
+            transform: translateX(8px);
+        }
+        
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .modal {
+            animation: modalPop 0.3s ease-out forwards;
+        }
+        
+        @keyframes modalPop {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .status-dot {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+    
+    <div id="landing" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-900 via-zinc-950 to-emerald-950">
+        <div class="tail-container px-6 py-12 text-center">
+            <div class="flex justify-center mb-8">
+                <div class="w-24 h-24 bg-teal-500 rounded-3xl flex items-center justify-center shadow-2xl shadow-teal-500/50">
+                    <i class="fa-solid fa-hospital-user text-6xl text-white"></i>
+                </div>
+            </div>
+            <h1 class="text-7xl font-bold tracking-tight mb-3">Gwadar Clinic</h1>
+            <p class="text-2xl text-teal-400 mb-2">Gwadar Clinic Management System</p>
+            <p class="text-zinc-400 max-w-md mx-auto mb-12">GWADAR CLINIC</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+               
+                <div onclick="enterAs('admin')" 
+                     class="bg-zinc-900/70 border border-teal-700 hover:border-teal-500 rounded-3xl p-8 cursor-pointer card group">
+                    <div class="w-16 h-16 mx-auto bg-indigo-500/20 text-indigo-400 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:rotate-12 transition">
+                        👨‍💼
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-1">Admin</h3>
+                    <p class="text-zinc-400 text-sm">Manage doctors, analytics &amp; plans</p>
+                    <div class="mt-8 text-teal-400 text-sm font-medium flex items-center justify-center gap-2">
+                        Enter <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                               <div onclick="enterAs('doctor')" 
+                     class="bg-zinc-900/70 border border-teal-700 hover:border-teal-500 rounded-3xl p-8 cursor-pointer card group">
+                    <div class="w-16 h-16 mx-auto bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:rotate-12 transition">
+                        👨‍⚕️
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-1">Doctor</h3>
+                    <p class="text-zinc-400 text-sm">Appointments, AI diagnosis &amp; prescriptions</p>
+                    <div class="mt-8 text-teal-400 text-sm font-medium flex items-center justify-center gap-2">
+                        Enter <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                
+                <div onclick="enterAs('receptionist')" 
+                     class="bg-zinc-900/70 border border-teal-700 hover:border-teal-500 rounded-3xl p-8 cursor-pointer card group">
+                    <div class="w-16 h-16 mx-auto bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:rotate-12 transition">
+                        🧑‍💼
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-1">Receptionist</h3>
+                    <p class="text-zinc-400 text-sm">Register patients &amp; book slots</p>
+                    <div class="mt-8 text-teal-400 text-sm font-medium flex items-center justify-center gap-2">
+                        Enter <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                
+                <div onclick="enterAs('patient')" 
+                     class="bg-zinc-900/70 border border-teal-700 hover:border-teal-500 rounded-3xl p-8 cursor-pointer card group">
+                    <div class="w-16 h-16 mx-auto bg-purple-500/20 text-purple-400 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:rotate-12 transition">
+                        🧑
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-1">Patient</h3>
+                    <p class="text-zinc-400 text-sm">View history &amp; prescriptions</p>
+                    <div class="mt-8 text-teal-400 text-sm font-medium flex items-center justify-center gap-2">
+                        Enter <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-xs text-zinc-500 flex items-center justify-center gap-8">
+                <div>✅ Role-based dashboards</div>
+                <div>✅ Patient CRUD</div>
+                <div>✅ AI mock diagnosis</div>
+                <div>✅ PDF prescription</div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="app" class="hidden min-h-screen flex bg-zinc-950">
+      
+        <div class="w-72 bg-zinc-900 border-r border-zinc-800 flex flex-col">
+            <div class="p-6 border-b border-zinc-800 flex items-center gap-3">
+                <div class="w-9 h-9 bg-teal-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">M</div>
+                <div>
+                    <span class="font-bold text-2xl tracking-tight">Gwadar</span>
+                    <span class="block text-[10px] text-teal-400 -mt-1">CLINIC OS</span>
+                </div>
+            </div>
+
+            <div id="sidebar-menu" class="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+               
+            </div>
+
+            <div class="p-4 border-t border-zinc-800">
+                <div onclick="logout()" 
+                     class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-zinc-800 rounded-2xl cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="font-medium">Exit Demo</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="flex-1 flex flex-col">
+           
+            <div class="h-16 bg-zinc-900 border-b border-zinc-800 px-8 flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-2xl text-zinc-400">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="header-title" class="text-2xl font-semibold text-white">Dashboard</h1>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="relative">
+                        <input id="global-search" 
+                               onkeyup="if(event.key==='Enter') fakeSearch()"
+                               type="text" 
+                               placeholder="Search patient..." 
+                               class="bg-zinc-800 border border-zinc-700 focus:border-teal-500 rounded-3xl py-2.5 px-5 pl-12 w-80 text-sm outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-5 top-3 text-zinc-500"></i>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div id="current-user" class="text-right">
+                            <div class="font-medium text-sm" id="user-fullname">Dr. Faisal Baloch</div>
+                            <div class="text-teal-400 text-xs" id="user-role-name">Cardiologist</div>
+                        </div>
+                        <div class="w-9 h-9 bg-teal-500 rounded-2xl flex items-center justify-center text-2xl ring-2 ring-teal-500/30">👩‍⚕️</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="main-content" class="flex-1 p-8 overflow-auto">
+               
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modal-overlay" onclick="if(event.target===this) closeModal()" 
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div id="modal-box" onclick="event.stopImmediatePropagation()" 
+             class="modal bg-zinc-900 rounded-3xl w-full max-w-lg mx-4 shadow-2xl">
+          
+        </div>
+    </div>
+
+    <script>
+        
+        let currentRole = '';
+        let currentPage = 'dashboard';
+        
+        const fakePatients = [
+            { id: 1, name: "Ali Raza", age: 34, gender: "Male", phone: "0300-1234567", lastVisit: "2026-02-25", condition: "Hypertension" },
+            { id: 2, name: "Fatima Khan", age: 27, gender: "Female", phone: "0333-9876543", lastVisit: "2026-02-28", condition: "Diabetes" },
+            { id: 3, name: "Ahmed Hassan", age: 45, gender: "Male", phone: "0312-5551234", lastVisit: "2026-02-20", condition: "Asthma" },
+            { id: 4, name: "Sana Malik", age: 19, gender: "Female", phone: "0345-7778899", lastVisit: "2026-02-27", condition: "Migraine" }
+        ];
+
+        let appointments = [
+            { id: 1, patient: "Ali Raza", time: "09:30 AM", status: "Confirmed", doctor: "Dr. Faisal Baloch" },
+            { id: 2, patient: "Fatima Khan", time: "11:00 AM", status: "Pending", doctor: "Dr. Faisal Baloch" }
+        ];
+
+        
+        function initTailwind() {
+            
+        }
+
+        function enterAs(role) {
+            currentRole = role;
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('app').classList.remove('hidden');
+            
+          
+            const userMap = {
+                admin: { name: "Faisal Ahmed", role: "Administrator", emoji: "👨‍💼" },
+                doctor: { name: "Dr. Faisal Baloch", role: "Cardiologist", emoji: "👩‍⚕️" },
+                receptionist: { name: "Ayesha Malik", role: "Receptionist", emoji: "🧑‍💼" },
+                patient: { name: "Ali Raza", role: "Patient", emoji: "🧔" }
+            };
+            
+            const u = userMap[role];
+            document.getElementById('user-fullname').textContent = u.name;
+            document.getElementById('user-role-name').textContent = u.role;
+            
+            renderSidebar();
+            showPage('dashboard');
+        }
+
+        
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-menu');
+            let html = '';
+            
+            const base = `
+                <div onclick="showPage('dashboard')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer ${currentPage === 'dashboard' ? 'bg-teal-600 text-white' : ''}">
+                    <i class="fa-solid fa-house w-5"></i>
+                    <span class="font-medium">Dashboard</span>
+                </div>
+            `;
+            
+            if (currentRole === 'admin') {
+                html = base + `
+                    <div onclick="showPage('staff')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-users w-5"></i>
+                        <span class="font-medium">Staff</span>
+                    </div>
+                    <div onclick="showPage('analytics')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-chart-pie w-5"></i>
+                        <span class="font-medium">Analytics</span>
+                    </div>
+                    <div onclick="showPage('plans')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-crown w-5"></i>
+                        <span class="font-medium">Plans</span>
+                    </div>
+                `;
+            } else if (currentRole === 'doctor') {
+                html = base + `
+                    <div onclick="showPage('appointments')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer ${currentPage === 'appointments' ? 'bg-teal-600 text-white' : ''}">
+                        <i class="fa-solid fa-calendar-day w-5"></i>
+                        <span class="font-medium">Appointments</span>
+                    </div>
+                    <div onclick="showPage('patients')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-user-injured w-5"></i>
+                        <span class="font-medium">Patients</span>
+                    </div>
+                    <div onclick="showPage('prescriptions')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-prescription-bottle w-5"></i>
+                        <span class="font-medium">Prescriptions</span>
+                    </div>
+                    <div onclick="showPage('ai')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer bg-gradient-to-r from-teal-600 to-emerald-600">
+                        <i class="fa-solid fa-brain w-5"></i>
+                        <span class="font-medium">AI Diagnosis</span>
+                    </div>
+                `;
+            } else if (currentRole === 'receptionist') {
+                html = base + `
+                    <div onclick="showPage('patients')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-user-plus w-5"></i>
+                        <span class="font-medium">Register Patient</span>
+                    </div>
+                    <div onclick="showPage('appointments')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-calendar-day w-5"></i>
+                        <span class="font-medium">Book Appointment</span>
+                    </div>
+                `;
+            } else if (currentRole === 'patient') {
+                html = base + `
+                    <div onclick="showPage('myhistory')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-history w-5"></i>
+                        <span class="font-medium">My History</span>
+                    </div>
+                    <div onclick="showPage('myprescriptions')" class="sidebar-link flex items-center gap-3 px-5 py-3.5 text-zinc-300 hover:text-white rounded-2xl cursor-pointer">
+                        <i class="fa-solid fa-file-prescription w-5"></i>
+                        <span class="font-medium">My Prescriptions</span>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+
+       
+        function showPage(page) {
+            currentPage = page;
+            renderSidebar(); // refresh active state
+            const content = document.getElementById('main-content');
+            let html = '';
+            
+            if (page === 'dashboard') {
+                html = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-zinc-900 rounded-3xl p-8 card">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-zinc-400 text-sm">Total Patients</p>
+                                    <p class="text-5xl font-semibold mt-2">1,284</p>
+                                </div>
+                                <i class="fa-solid fa-users text-5xl text-teal-400"></i>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-3xl p-8 card">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-zinc-400 text-sm">Today's Appointments</p>
+                                    <p class="text-5xl font-semibold mt-2">18</p>
+                                </div>
+                                <i class="fa-solid fa-calendar text-5xl text-amber-400"></i>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-3xl p-8 card">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-zinc-400 text-sm">AI Consults Today</p>
+                                    <p class="text-5xl font-semibold mt-2">7</p>
+                                </div>
+                                <i class="fa-solid fa-brain text-5xl text-purple-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <h2 class="text-xl font-semibold mb-6">Recent Patients</h2>
+                        <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+                            ${fakePatients.map(p => `
+                                <div onclick="viewPatient(${p.id})" class="px-8 py-5 border-b border-zinc-800 flex justify-between items-center hover:bg-zinc-800 cursor-pointer">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-teal-500/20 rounded-2xl flex items-center justify-center text-xl">${p.gender === 'Male' ? '👨' : '👩'}</div>
+                                        <div>
+                                            <div class="font-medium">${p.name}</div>
+                                            <div class="text-xs text-zinc-400">${p.age} • ${p.condition}</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-xs text-zinc-400">${p.lastVisit}</div>
+                                        <div class="text-teal-400 text-xs">${p.phone}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (page === 'patients' || page === 'myhistory') {
+                html = `
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-2xl font-semibold">Patients</h2>
+                        <button onclick="openAddPatientModal()" 
+                                class="bg-teal-600 hover:bg-teal-500 px-6 py-3 rounded-2xl flex items-center gap-3 font-medium">
+                            <i class="fa-solid fa-plus"></i> Add New Patient
+                        </button>
+                    </div>
+                    <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-zinc-800">
+                                    <th class="text-left py-5 px-8 font-normal text-zinc-400">Name</th>
+                                    <th class="text-left py-5 px-8 font-normal text-zinc-400">Age / Gender</th>
+                                    <th class="text-left py-5 px-8 font-normal text-zinc-400">Contact</th>
+                                    <th class="text-left py-5 px-8 font-normal text-zinc-400">Last Visit</th>
+                                    <th class="w-28"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${fakePatients.map(p => `
+                                    <tr class="border-b border-zinc-800 hover:bg-zinc-800">
+                                        <td class="py-6 px-8 font-medium">${p.name}</td>
+                                        <td class="py-6 px-8">${p.age} • ${p.gender}</td>
+                                        <td class="py-6 px-8">${p.phone}</td>
+                                        <td class="py-6 px-8 text-zinc-400">${p.lastVisit}</td>
+                                        <td class="py-6 px-8">
+                                            <button onclick="viewPatient(${p.id}); event.stopImmediatePropagation()" 
+                                                    class="text-teal-400 hover:text-teal-300 text-sm">View</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } 
+            else if (page === 'appointments') {
+                html = `
+                    <h2 class="text-2xl font-semibold mb-8">Today's Appointments</h2>
+                    <div class="bg-zinc-900 rounded-3xl p-2">
+                        ${appointments.map(ap => `
+                            <div class="flex items-center justify-between px-8 py-6 border-b border-zinc-800 last:border-0">
+                                <div class="flex items-center gap-6">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-semibold text-teal-400">${ap.time.split(':')[0]}</div>
+                                        <div class="text-xs text-zinc-400">${ap.time.split(' ')[1]}</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium">${ap.patient}</div>
+                                        <div class="text-xs text-zinc-400">with ${ap.doctor}</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span onclick="changeStatus(this)" class="inline-block px-5 py-1.5 rounded-3xl text-xs font-medium ${ap.status === 'Confirmed' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">${ap.status}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="bookAppointment()" 
+                            class="mt-8 bg-white text-zinc-900 font-medium px-8 py-4 rounded-3xl flex items-center gap-3 mx-auto">
+                        <i class="fa-solid fa-plus"></i> Book New Appointment
+                    </button>
+                `;
+            } 
+            else if (page === 'prescriptions') {
+                html = `
+                    <div class="max-w-md mx-auto bg-zinc-900 rounded-3xl p-8">
+                        <h2 class="text-center text-2xl font-semibold mb-8">Create Prescription</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">Patient</label>
+                                <select id="pres-patient" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl py-4 px-6">
+                                    ${fakePatients.map(p => `<option>${p.name}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-zinc-400 mb-2">Medicines</label>
+                                <textarea id="medicines" rows="4" class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl p-6 resize-none" placeholder="Tab. Amoxicillin 500mg - 1+1+1\nSyrup. Paracetamol - 10ml"></textarea>
+                            </div>
+                            <button onclick="generatePDF()" 
+                                    class="w-full bg-gradient-to-r from-teal-500 to-emerald-500 py-5 rounded-3xl font-semibold text-lg flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i> Generate & Download PDF
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (page === 'ai') {
+                html = `
+                    <div class="max-w-2xl mx-auto">
+                        <div class="bg-zinc-900 rounded-3xl p-10 text-center">
+                            <i class="fa-solid fa-brain text-8xl text-purple-400 mb-6"></i>
+                            <h2 class="text-4xl font-semibold mb-3">Smart Symptom Checker</h2>
+                            <p class="text-zinc-400 mb-10">Doctor mode • Powered by mock Gemini AI</p>
+                            
+                            <textarea id="symptoms-input" rows="5" 
+                                class="w-full bg-zinc-800 border border-zinc-700 focus:border-purple-500 rounded-3xl p-8 text-lg resize-none" 
+                                placeholder="Fever, cough, headache for 3 days. Age 34, male..."></textarea>
+                            
+                            <button onclick="runAI()" 
+                                    class="mt-8 bg-purple-600 hover:bg-purple-500 transition px-16 py-4 rounded-3xl text-lg font-semibold">
+                                Get AI Diagnosis
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (page === 'analytics') {
+                html = `
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="bg-zinc-900 rounded-3xl p-8">
+                            <h3 class="font-semibold mb-6">Monthly Patient Trend</h3>
+                            <div class="h-80 bg-zinc-800 rounded-2xl flex items-end justify-around px-8 pb-8 gap-3">
+                                ${[45,62,38,71,55,80,65,92].map((v,i) => `<div class="bg-teal-400 w-8 rounded-t-xl" style="height: ${v}%"></div>`).join('')}
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-3xl p-8">
+                            <h3 class="font-semibold mb-6">Most Common Diagnosis</h3>
+                            <div class="space-y-8 mt-10">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4"><span class="text-3xl">🦠</span> <span>Flu / Viral Fever</span></div>
+                                    <div class="text-right"><span class="font-mono text-3xl">42%</span></div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4"><span class="text-3xl">❤️</span> <span>Hypertension</span></div>
+                                    <div class="text-right"><span class="font-mono text-3xl">28%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html = `<div class="text-center py-32 text-4xl text-zinc-500">🚧 ${page.toUpperCase()} page coming soon...</div>`;
+            }
+            
+            content.innerHTML = html;
+        }
+
+       
+        function openModal(title, bodyHTML, width = 'max-w-lg') {
+            const overlay = document.getElementById('modal-overlay');
+            const box = document.getElementById('modal-box');
+            
+            box.innerHTML = `
+                <div class="flex justify-between items-center border-b border-zinc-800 px-8 py-6">
+                    <div class="font-semibold text-xl">${title}</div>
+                    <button onclick="closeModal()" class="text-3xl text-zinc-400 hover:text-white">×</button>
+                </div>
+                <div class="p-8">
+                    ${bodyHTML}
+                </div>
+            `;
+            overlay.classList.remove('hidden');
+            box.classList.add(width);
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        function openAddPatientModal() {
+            const body = `
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-2">Full Name</label>
+                            <input id="new-name" type="text" value="New Patient" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl py-4 px-6">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-2">Age</label>
+                            <input id="new-age" type="number" value="28" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl py-4 px-6">
+                        </div>
+                    </div>
+                    <button onclick="addNewPatient()" 
+                            class="w-full bg-teal-600 py-5 rounded-3xl font-semibold">Save Patient</button>
+                </div>
+            `;
+            openModal('Register New Patient', body);
+        }
+
+        function addNewPatient() {
+            const name = document.getElementById('new-name').value || "Unknown";
+            fakePatients.unshift({
+                id: Date.now(),
+                name: name,
+                age: parseInt(document.getElementById('new-age').value) || 30,
+                gender: "Male",
+                phone: "03xx-xxxxxxx",
+                lastVisit: "2026-03-01",
+                condition: "New"
+            });
+            closeModal();
+            showPage('patients');
+            alert("✅ Patient added successfully (demo)");
+        }
+
+        function viewPatient(id) {
+            const p = fakePatients.find(x => x.id === id);
+            if (!p) return;
+            
+            const body = `
+                <div class="flex gap-8">
+                    <div class="flex-1">
+                        <div class="text-6xl mb-4">${p.gender === 'Male' ? '👨' : '👩'}</div>
+                        <div class="text-3xl font-semibold">${p.name}</div>
+                        <div class="text-zinc-400">${p.age} years • ${p.gender}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs uppercase tracking-widest text-teal-400">Last Visit</div>
+                        <div class="text-4xl font-semibold mt-1">${p.lastVisit}</div>
+                    </div>
+                </div>
+                <div class="mt-10 grid grid-cols-2 gap-6 text-sm">
+                    <div class="bg-zinc-800 rounded-2xl p-6">
+                        <div class="text-zinc-400">Phone</div>
+                        <div class="font-medium">${p.phone}</div>
+                    </div>
+                    <div class="bg-zinc-800 rounded-2xl p-6">
+                        <div class="text-zinc-400">Condition</div>
+                        <div class="font-medium">${p.condition}</div>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="mt-8 w-full py-4 border border-zinc-700 rounded-3xl">Close Profile</button>
+            `;
+            openModal('Patient Profile', body, 'max-w-md');
+        }
+
+        function bookAppointment() {
+            alert("✅ Appointment booked for tomorrow 10:00 AM (demo data updated)");
+            appointments.unshift({
+                id: Date.now(),
+                patient: "New Patient",
+                time: "10:00 AM",
+                status: "Confirmed",
+                doctor: "Dr. Faisal Baloch"
+            });
+            showPage('appointments');
+        }
+
+        function changeStatus(el) {
+            if (el.textContent === "Confirmed") {
+                el.textContent = "Completed";
+                el.classList.remove('bg-emerald-500/20', 'text-emerald-400');
+                el.classList.add('bg-blue-500/20', 'text-blue-400');
+            }
+        }
+
+       
+        function runAI() {
+            const input = document.getElementById('symptoms-input').value.trim();
+            if (!input) {
+                alert("Please describe symptoms");
+                return;
+            }
+            
+            const responses = [
+                "Possible conditions: Viral Upper Respiratory Infection (80% confidence)<br><br><strong>Recommended tests:</strong> CBC, Chest X-ray if persistent<br><strong>Risk level:</strong> Low",
+                "Likely Migraine with aura.<br><br><strong>Lifestyle advice:</strong> Hydration, avoid screens, rest in dark room.<br><strong>Medication:</strong> Paracetamol + Domperidone",
+                "Chronic symptoms detected. May indicate early diabetes. Urgent blood sugar test advised."
+            ];
+            
+            const randomResp = responses[Math.floor(Math.random() * responses.length)];
+            
+            const body = `
+                <div class="bg-emerald-950 border border-emerald-700 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 text-emerald-400 mb-6">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="uppercase text-xs tracking-widest font-medium">AI Analysis</span>
+                    </div>
+                    <div class="prose prose-invert text-zinc-200">${randomResp}</div>
+                </div>
+                <button onclick="closeModal()" class="mt-8 w-full py-4 text-zinc-400 hover:text-white">Close</button>
+            `;
+            openModal('AI Diagnosis Result', body);
+        }
+
+        function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.text("MediFlow Clinic", 105, 20, { align: "center" });
+            
+            doc.setFontSize(14);
+            doc.text("PRESCRIPTION", 105, 35, { align: "center" });
+            
+            doc.setFontSize(12);
+            doc.text(`Date: March 01, 2026`, 20, 55);
+            doc.text(`Patient: ${document.getElementById('pres-patient').value}`, 20, 65);
+            doc.text(`Doctor: Dr. Faisal Baloch`, 20, 75);
+            
+            doc.setFont("helvetica", "normal");
+            const meds = document.getElementById('medicines').value || "Tab. Amoxicillin 500mg - 1+1+1\nTab. Paracetamol 650mg - SOS";
+            const lines = meds.split('\n');
+            let y = 95;
+            lines.forEach(line => {
+                doc.text(line, 20, y);
+                y += 10;
+            });
+            
+            doc.setFontSize(10);
+            doc.text("Follow up after 5 days", 20, y + 20);
+            doc.text("Signature: ________________", 20, y + 40);
+            
+            doc.save("prescription_" + Date.now() + ".pdf");
+            
+            alert("✅ PDF downloaded! (Check your Downloads folder)");
+            closeModal();
+        }
+
+        function fakeSearch() {
+            const term = document.getElementById('global-search').value.toLowerCase();
+            if (term.length < 2) return;
+            alert(`🔍 Searching for "${term}"... (demo shows all patients)`);
+            showPage('patients');
+        }
+
+        function toggleMobileMenu() {
+            alert("📱 Mobile sidebar would appear here (demo)");
+        }
+
+        function logout() {
+            if (confirm("Exit demo and return to role selector?")) {
+                document.getElementById('app').classList.add('hidden');
+                document.getElementById('landing').classList.remove('hidden');
+            }
+        }
+
+        
+        window.onload = function() {
+            // Auto show landing
+            console.log('%c✅ MediFlow Clinic Demo loaded successfully!', 'color:#14b8a6; font-size:14px; font-family:monospace');
+            
+            // Keyboard shortcut hint
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '/' && document.getElementById('app').classList.contains('hidden') === false) {
+                    document.getElementById('global-search').focus();
+                    e.preventDefault();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
